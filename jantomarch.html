@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photo Grid – Months</title>
+
+  <style>
+    :root {
+      --pink-bg: #ffb6d9;
+      --card-bg: #ffffff;
+      --text: #3a0833;
+      --accent: #ff4fa3;
+      --gap: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--pink-bg);
+      color: var(--text);
+    }
+
+    /* HEADER + HAMBURGER */
+    header {
+      background: #ff8fc8;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 22px;
+      color: white;
+    }
+
+    .hamburger {
+      width: 30px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger div {
+      height: 4px;
+      background: white;
+      border-radius: 6px;
+    }
+
+    .menu {
+      display: none;
+      background: #ffaad8;
+      padding: 5px 0;
+    }
+
+    .menu a {
+      display: block;
+      padding: 10px;
+      text-decoration: none;
+      color: #3a0833;
+      font-weight: bold;
+    }
+
+    .menu a:hover {
+      background: #ffc6e6;
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 25px;
+    }
+
+    .months {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+    }
+
+    .month-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .month-title {
+      font-size: 20px;
+      margin: 0 0 12px 0;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+      display: block;
+      transition: 0.3s;
+    }
+
+    figure:hover img {
+      transform: scale(1.06);
+    }
+
+    figcaption {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      background: rgba(0,0,0,0.5);
+      color: #fff;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    /* LIGHTBOX */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+      z-index: 9999;
+    }
+
+    #lightbox-content img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 12px;
+      animation: scaleIn 0.3s ease;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      color: white;
+      font-size: 50px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .months {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .months {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h2>Memories Menu</h2>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- DROPDOWN MENU -->
+  <nav class="menu" id="menu">
+    <a href="jantomarch.html" onclick="showSection('q1')">January – March</a>
+    <a href="apriltojune.html" onclick="showSection('q2')">April – June</a>
+    <a href="julytoseptember.html" onclick="showSection('q3')">July – September</a>
+    <a href="octobertodecember.html" onclick="showSection('q4')">October – December</a>
+  </nav>
+
+  <div class="container">
+    <h1>Memories Each Month</h1>
+
+    <!-- QUARTER 1 : JAN - FEB - MAR -->
+    <div class="month-group" id="q1">
+
+      <div class="months">
+
+        <!-- JANUARY -->
+        <div class="month-card">
+          <h2 class="month-title">January</h2>
+          <div class="photos">
+            <figure onclick="openLightbox('./img/jan3.jpg')"><img src="./img/jan3.jpg"><figcaption>January 3</figcaption></figure>
+            <figure onclick="openLightbox('./img/jan3.1.jpg')"><img src="./img/jan3.1.jpg"><figcaption>January 3</figcaption></figure>
+            <figure onclick="openLightbox('./img/jan17.jpg')"><img src="./img/jan17.jpg"><figcaption>January 17</figcaption></figure>
+            <figure onclick="openLightbox('./img/jan26.jpg')"><img src="./img/jan26.jpg"><figcaption>January 26</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- FEBRUARY -->
+        <div class="month-card">
+          <h2 class="month-title">February</h2>
+          <div class="photos">
+            <figure onclick="openLightbox('./img/feb1.jpg')"><img src="./img/feb1.jpg"><figcaption>February 1</figcaption></figure>
+            <figure onclick="openLightbox('./img/feb10.jpg')"><img src="./img/feb10.jpg"><figcaption>February 10</figcaption></figure>
+            <figure onclick="openLightbox('./img/feb25.jpg')"><img src="./img/feb25.jpg"><figcaption>February 25</figcaption></figure>
+            <figure onclick="openLightbox('./img/feb28.jpg')"><img src="./img/feb28.jpg"><figcaption>February 28</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- MARCH -->
+        <div class="month-card">
+          <h2 class="month-title">March</h2>
+          <div class="photos">
+            <figure onclick="openLightbox('./img/march7.jpg')"><img src="./img/march7.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('./img/march7.1.jpg')"><img src="./img/march7.1.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('./img/march7.2.jpg')"><img src="./img/march7.2.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('./img/march15.jpg')"><img src="./img/march15.jpg"><figcaption>March 15</figcaption></figure>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="month-group" id="q2" style="display:none;">
+      <h2 style="text-align:center;">April - June</h2>
+    </div>
+
+    <div class="month-group" id="q3" style="display:none;">
+      <h2 style="text-align:center;">July - September</h2>
+    </div>
+
+    <div class="month-group" id="q4" style="display:none;">
+      <h2 style="text-align:center;">October - December</h2>
+    </div>
+
+  </div>
+
+  <!-- LIGHTBOX OVERLAY -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <div id="lightbox-content"></div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const m = document.getElementById("menu");
+      m.style.display = m.style.display === "block" ? "none" : "block";
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('.month-group').forEach(g => g.style.display = "none");
+      document.getElementById(id).style.display = "block";
+      document.getElementById("menu").style.display = "none";
+    }
+
+    /* LIGHTBOX */
+    function openLightbox(src) {
+      const lightbox = document.getElementById("lightbox");
+      const content = document.getElementById("lightbox-content");
+
+      content.innerHTML = `<img src="${src}">`;
+      lightbox.style.display = "flex";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
