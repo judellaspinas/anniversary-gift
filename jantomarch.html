@@ -214,16 +214,16 @@
 
   <!-- DROPDOWN MENU -->
   <nav class="menu" id="menu">
-    <a href="jantomarch.html" onclick="showSection('q1')">January – March</a>
-    <a href="apriltojune.html" onclick="showSection('q2')">April – June</a>
-    <a href="julytoseptember.html" onclick="showSection('q3')">July – September</a>
-    <a href="octobertodecember.html" onclick="showSection('q4')">October – December</a>
+    <a href="jantomarch.html">January – March</a>
+    <a href="apriltojune.html">April – June</a>
+    <a href="julytoseptember.html">July – September</a>
+    <a href="octobertodecember.html">October – December</a>
   </nav>
 
   <div class="container">
     <h1>Memories Each Month</h1>
 
-    <!-- QUARTER 1 : JAN - FEB - MAR -->
+    <!-- QUARTER 1 -->
     <div class="month-group" id="q1">
 
       <div class="months">
@@ -232,10 +232,10 @@
         <div class="month-card">
           <h2 class="month-title">January</h2>
           <div class="photos">
-            <figure onclick="openLightbox('./img/jan3.jpg')"><img src="./img/jan3.jpg"><figcaption>January 3</figcaption></figure>
-            <figure onclick="openLightbox('./img/jan3.1.jpg')"><img src="./img/jan3.1.jpg"><figcaption>January 3</figcaption></figure>
-            <figure onclick="openLightbox('./img/jan17.jpg')"><img src="./img/jan17.jpg"><figcaption>January 17</figcaption></figure>
-            <figure onclick="openLightbox('./img/jan26.jpg')"><img src="./img/jan26.jpg"><figcaption>January 26</figcaption></figure>
+            <figure onclick="openLightbox('img/jan3.jpg')"><img src="img/jan3.jpg"><figcaption>January 3</figcaption></figure>
+            <figure onclick="openLightbox('img/jan3.1.jpg')"><img src="img/jan3.1.jpg"><figcaption>January 3</figcaption></figure>
+            <figure onclick="openLightbox('img/jan17.jpg')"><img src="img/jan17.jpg"><figcaption>January 17</figcaption></figure>
+            <figure onclick="openLightbox('img/jan26.jpg')"><img src="img/jan26.jpg"><figcaption>January 26</figcaption></figure>
           </div>
         </div>
 
@@ -243,10 +243,10 @@
         <div class="month-card">
           <h2 class="month-title">February</h2>
           <div class="photos">
-            <figure onclick="openLightbox('./img/feb1.jpg')"><img src="./img/feb1.jpg"><figcaption>February 1</figcaption></figure>
-            <figure onclick="openLightbox('./img/feb10.jpg')"><img src="./img/feb10.jpg"><figcaption>February 10</figcaption></figure>
-            <figure onclick="openLightbox('./img/feb25.jpg')"><img src="./img/feb25.jpg"><figcaption>February 25</figcaption></figure>
-            <figure onclick="openLightbox('./img/feb28.jpg')"><img src="./img/feb28.jpg"><figcaption>February 28</figcaption></figure>
+            <figure onclick="openLightbox('img/feb1.jpg')"><img src="img/feb1.jpg"><figcaption>February 1</figcaption></figure>
+            <figure onclick="openLightbox('img/feb10.jpg')"><img src="img/feb10.jpg"><figcaption>February 10</figcaption></figure>
+            <figure onclick="openLightbox('img/feb25.jpg')"><img src="img/feb25.jpg"><figcaption>February 25</figcaption></figure>
+            <figure onclick="openLightbox('img/feb28.jpg')"><img src="img/feb28.jpg"><figcaption>February 28</figcaption></figure>
           </div>
         </div>
 
@@ -254,10 +254,10 @@
         <div class="month-card">
           <h2 class="month-title">March</h2>
           <div class="photos">
-            <figure onclick="openLightbox('./img/march7.jpg')"><img src="./img/march7.jpg"><figcaption>March 7</figcaption></figure>
-            <figure onclick="openLightbox('./img/march7.1.jpg')"><img src="./img/march7.1.jpg"><figcaption>March 7</figcaption></figure>
-            <figure onclick="openLightbox('./img/march7.2.jpg')"><img src="./img/march7.2.jpg"><figcaption>March 7</figcaption></figure>
-            <figure onclick="openLightbox('./img/march15.jpg')"><img src="./img/march15.jpg"><figcaption>March 15</figcaption></figure>
+            <figure onclick="openLightbox('img/march7.jpg')"><img src="img/march7.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('img/march7.1.jpg')"><img src="img/march7.1.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('img/march7.2.jpg')"><img src="img/march7.2.jpg"><figcaption>March 7</figcaption></figure>
+            <figure onclick="openLightbox('img/march15.jpg')"><img src="img/march15.jpg"><figcaption>March 15</figcaption></figure>
           </div>
         </div>
 
@@ -278,7 +278,7 @@
 
   </div>
 
-  <!-- LIGHTBOX OVERLAY -->
+  <!-- LIGHTBOX -->
   <div id="lightbox" onclick="closeLightbox()">
     <span class="close-btn">&times;</span>
     <div id="lightbox-content"></div>
@@ -290,13 +290,6 @@
       m.style.display = m.style.display === "block" ? "none" : "block";
     }
 
-    function showSection(id) {
-      document.querySelectorAll('.month-group').forEach(g => g.style.display = "none");
-      document.getElementById(id).style.display = "block";
-      document.getElementById("menu").style.display = "none";
-    }
-
-    /* LIGHTBOX */
     function openLightbox(src) {
       const lightbox = document.getElementById("lightbox");
       const content = document.getElementById("lightbox-content");

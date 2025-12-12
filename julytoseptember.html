@@ -21,6 +21,7 @@
       color: var(--text);
     }
 
+    /* HEADER + HAMBURGER */
     header {
       background: #ff8fc8;
       padding: 12px 20px;
@@ -70,6 +71,7 @@
       background: #ffc6e6;
     }
 
+    /* MAIN LAYOUT */
     .container {
       max-width: 1100px;
       margin: 40px auto;
@@ -116,7 +118,7 @@
       cursor: pointer;
     }
 
-    img {
+    img, video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -127,6 +129,12 @@
 
     figure:hover img {
       transform: scale(1.06);
+    }
+
+    .rect-video {
+      height: 250px;
+      object-fit: cover;
+      border-radius: 10px;
     }
 
     figcaption {
@@ -183,6 +191,7 @@
       to { transform: scale(1); opacity: 1; }
     }
 
+    /* RESPONSIVE */
     @media (max-width: 900px) {
       .months {
         grid-template-columns: repeat(2, 1fr);
@@ -199,105 +208,108 @@
 
 <body>
 
-<header>
-  <h2>Memories Menu</h2>
+  <header>
+    <h2>Memories Menu</h2>
 
-  <div class="hamburger" onclick="toggleMenu()">
-    <div></div>
-    <div></div>
-    <div></div>
-  </div>
-</header>
-
-<nav class="menu" id="menu">
-  <a href="jantomarch.html" onclick="showSection('q1')">January – March</a>
-  <a href="apriltojune.html" onclick="showSection('q2')">April – June</a>
-  <a href="julytoseptember.html" onclick="showSection('q3')">July – September</a>
-  <a href="octobertodecember.html" onclick="showSection('q4')">October – December</a>
-</nav>
-
-<div class="container">
-  <h1>Memories Each Month</h1>
-
-  <div class="month-group" id="q1">
-    <div class="months">
-
-      <!-- JULY -->
-      <div class="month-card">
-        <h2 class="month-title">July</h2>
-        <div class="photos">
-          <figure onclick="openLightbox('./img/july11.jpg')"><img src="./img/july11.jpg"><figcaption>July 11</figcaption></figure>
-          <figure onclick="openLightbox('./img/july13.jpg')"><img src="./img/july13.jpg"><figcaption>July 13</figcaption></figure>
-          <figure onclick="openLightbox('./img/july15.jpg')"><img src="./img/july15.jpg"><figcaption>July 15</figcaption></figure>
-          <figure onclick="openLightbox('./img/july22.jpg')"><img src="./img/july22.jpg"><figcaption>July 22</figcaption></figure>
-        </div>
-      </div>
-
-      <!-- AUGUST -->
-      <div class="month-card">
-        <h2 class="month-title">August</h2>
-        <div class="photos">
-          <figure onclick="openLightbox('./img/aug11.jpg')"><img src="./img/aug11.jpg"><figcaption>August 11</figcaption></figure>
-          <figure onclick="openLightbox('./img/aug11.1.jpg')"><img src="./img/aug11.1.jpg"><figcaption>August 11</figcaption></figure>
-          <figure onclick="openLightbox('./img/aug20.jpg')"><img src="./img/aug20.jpg"><figcaption>August 20</figcaption></figure>
-          <figure onclick="openLightbox('./img/aug20.1.jpg')"><img src="./img/aug20.1.jpg"><figcaption>August 20</figcaption></figure>
-        </div>
-      </div>
-
-      <!-- SEPTEMBER -->
-      <div class="month-card">
-        <h2 class="month-title">September</h2>
-        <div class="photos">
-          <figure onclick="openLightbox('./img/sept19.jpg')"><img src="./img/sept19.jpg"><figcaption>September 19</figcaption></figure>
-          <figure onclick="openLightbox('./img/sept19.1.jpg')"><img src="./img/sept19.1.jpg"><figcaption>September 19</figcaption></figure>
-          <figure onclick="openLightbox('./img/sept19.2.jpg')"><img src="./img/sept19.2.jpg"><figcaption>September 19</figcaption></figure>
-          <figure onclick="openLightbox('./img/sept19.3.jpg')"><img src="./img/sept19.3.jpg"><figcaption>September 19</figcaption></figure>
-        </div>
-      </div>
-
+    <div class="hamburger" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
     </div>
+  </header>
+
+  <nav class="menu" id="menu">
+    <a href="jantomarch.html">January – March</a>
+    <a href="apriltojune.html">April – June</a>
+    <a href="julytoseptember.html">July – September</a>
+    <a href="octobertodecember.html">October – December</a>
+  </nav>
+
+  <div class="container">
+    <h1>Memories Each Month</h1>
+
+    <div class="month-group" id="q1">
+
+      <div class="months">
+
+        <!-- APRIL -->
+        <div class="month-card">
+          <h2 class="month-title">April</h2>
+          <div class="photos">
+            <figure onclick="openLightbox('img/apr1.jpg')"><img src="img/apr1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
+            <figure onclick="openLightbox('img/apr1.1.jpg')"><img src="img/apr1.1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
+            <figure onclick="openLightbox('img/apr29.jpg')"><img src="img/apr29.jpg"><figcaption>April 29: Wow Concert date kay Dionela</figcaption></figure>
+            <figure onclick="openLightbox('img/apr30.jpg')"><img src="img/apr30.jpg"><figcaption>April 30: Innovators Night</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- MAY -->
+        <div class="month-card">
+          <h2 class="month-title">May</h2>
+          <div class="photos">
+            <figure onclick="openLightbox('img/may1.jpg')"><img src="img/may1.jpg"><figcaption>May 1</figcaption></figure>
+            <figure onclick="openLightbox('img/may1.1.jpg')"><img src="img/may1.1.jpg"><figcaption>May 1</figcaption></figure>
+            <figure onclick="openLightbox('img/may17.jpg')"><img src="img/may17.jpg"><figcaption>May 17</figcaption></figure>
+            <figure onclick="openLightbox('img/may17.1.jpg')"><img src="img/may17.1.jpg"><figcaption>May 7</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- JUNE -->
+        <div class="month-card">
+          <h2 class="month-title">June</h2>
+
+          <div class="photos">
+
+           
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
-</div>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" onclick="closeLightbox()">
-  <span class="close-btn">&times;</span>
-  <div id="lightbox-content"></div>
-</div>
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <span class="close-btn">&times;</span>
+    <div id="lightbox-content"></div>
+  </div>
 
-<script>
-  function toggleMenu() {
-    const m = document.getElementById("menu");
-    m.style.display = m.style.display === "block" ? "none" : "block";
-  }
+  <script>
+    function toggleMenu() {
+      const m = document.getElementById("menu");
+      m.style.display = m.style.display === "block" ? "none" : "block";
+    }
 
-  function showSection(id) {
-    document.querySelectorAll('.month-group').forEach(g => g.style.display = "none");
-    document.getElementById(id).style.display = "block";
-    document.getElementById("menu").style.display = "none";
-  }
+    function openLightbox(src) {
+      const box = document.getElementById("lightbox");
+      const content = document.getElementById("lightbox-content");
+      content.innerHTML = `<img src="${src}">`;
+      box.style.display = "flex";
+    }
 
-  function openLightbox(src) {
-    const box = document.getElementById("lightbox");
-    const content = document.getElementById("lightbox-content");
-    content.innerHTML = `<img src="${src}">`;
-    box.style.display = "flex";
-  }
+    function openVideo(src) {
+      const box = document.getElementById("lightbox");
+      const content = document.getElementById("lightbox-content");
 
-  function openVideo(src) {
-    const box = document.getElementById("lightbox");
-    const content = document.getElementById("lightbox-content");
-    content.innerHTML = `<video controls autoplay><source src="${src}" type="video/mp4"></video>`;
-    box.style.display = "flex";
-  }
+      content.innerHTML = `
+        <video controls autoplay>
+          <source src="${src}" type="video/mp4">
+        </video>
+      `;
 
-  function closeLightbox() {
-    const box = document.getElementById("lightbox");
-    const content = document.getElementById("lightbox-content");
-    box.style.display = "none";
-    content.innerHTML = "";
-  }
-</script>
+      box.style.display = "flex";
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById("lightbox");
+      const content = document.getElementById("lightbox-content");
+
+      box.style.display = "none";
+      content.innerHTML = "";
+    }
+  </script>
 
 </body>
 </html>

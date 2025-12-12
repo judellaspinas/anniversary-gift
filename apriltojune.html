@@ -208,7 +208,6 @@
 
 <body>
 
-  <!-- HEADER -->
   <header>
     <h2>Memories Menu</h2>
 
@@ -219,12 +218,11 @@
     </div>
   </header>
 
-  <!-- DROPDOWN MENU -->
   <nav class="menu" id="menu">
-    <a href="jantomarch.html" onclick="showSection('q1')">January – March</a>
-    <a href="apriltojune.html" onclick="showSection('q2')">April – June</a>
-    <a href="julytoseptember.html" onclick="showSection('q3')">July – September</a>
-    <a href="octobertodecember.html" onclick="showSection('q4')">October – December</a>
+    <a href="jantomarch.html">January – March</a>
+    <a href="apriltojune.html">April – June</a>
+    <a href="julytoseptember.html">July – September</a>
+    <a href="octobertodecember.html">October – December</a>
   </nav>
 
   <div class="container">
@@ -238,10 +236,10 @@
         <div class="month-card">
           <h2 class="month-title">April</h2>
           <div class="photos">
-            <figure onclick="openLightbox('./img/apr1.jpg')"><img src="./img/apr1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
-            <figure onclick="openLightbox('./img/apr1.1.jpg')"><img src="./img/apr1.1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
-            <figure onclick="openLightbox('./img/apr29.jpg')"><img src="./img/apr29.jpg"><figcaption>April 29: Wow Concert date kay Dionela</figcaption></figure>
-            <figure onclick="openLightbox('./img/apr30.jpg')"><img src="./img/apr30.jpg"><figcaption>April 30: Innovators Night</figcaption></figure>
+            <figure onclick="openLightbox('img/apr1.jpg')"><img src="img/apr1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
+            <figure onclick="openLightbox('img/apr1.1.jpg')"><img src="img/apr1.1.jpg"><figcaption>April 1: Jollibee date after aksidente</figcaption></figure>
+            <figure onclick="openLightbox('img/apr29.jpg')"><img src="img/apr29.jpg"><figcaption>April 29: Wow Concert date kay Dionela</figcaption></figure>
+            <figure onclick="openLightbox('img/apr30.jpg')"><img src="img/apr30.jpg"><figcaption>April 30: Innovators Night</figcaption></figure>
           </div>
         </div>
 
@@ -249,10 +247,10 @@
         <div class="month-card">
           <h2 class="month-title">May</h2>
           <div class="photos">
-            <figure onclick="openLightbox('./img/may1.jpg')"><img src="./img/may1.jpg"><figcaption>May 1</figcaption></figure>
-            <figure onclick="openLightbox('./img/may1.1.jpg')"><img src="./img/may1.1.jpg"><figcaption>May 1</figcaption></figure>
-            <figure onclick="openLightbox('./img/may17.jpg')"><img src="./img/may17.jpg"><figcaption>May 17</figcaption></figure>
-            <figure onclick="openLightbox('./img/may17.1.jpg')"><img src="./img/may17.1.jpg"><figcaption>May 7</figcaption></figure>
+            <figure onclick="openLightbox('img/may1.jpg')"><img src="img/may1.jpg"><figcaption>May 1</figcaption></figure>
+            <figure onclick="openLightbox('img/may1.1.jpg')"><img src="img/may1.1.jpg"><figcaption>May 1</figcaption></figure>
+            <figure onclick="openLightbox('img/may17.jpg')"><img src="img/may17.jpg"><figcaption>May 17</figcaption></figure>
+            <figure onclick="openLightbox('img/may17.1.jpg')"><img src="img/may17.1.jpg"><figcaption>May 7</figcaption></figure>
           </div>
         </div>
 
@@ -262,16 +260,16 @@
 
           <div class="photos">
 
-            <figure onclick="openVideo('./vid/random.mp4')">
+            <figure onclick="openVideo('vid/random.mp4')">
               <video class="rect-video" muted>
-                <source src="./vid/random.mp4" type="video/mp4">
+                <source src="vid/random.mp4" type="video/mp4">
               </video>
               <figcaption>Kulit mo</figcaption>
             </figure>
 
-            <figure onclick="openVideo('./vid/random2.mp4')">
+            <figure onclick="openVideo('vid/random2.mp4')">
               <video class="rect-video" muted>
-                <source src="./vid/random2.mp4" type="video/mp4">
+                <source src="vid/random2.mp4" type="video/mp4">
               </video>
               <figcaption>Kulit mo ulit</figcaption>
             </figure>
@@ -284,7 +282,6 @@
 
   </div>
 
-  <!-- LIGHTBOX -->
   <div id="lightbox" onclick="closeLightbox()">
     <span class="close-btn">&times;</span>
     <div id="lightbox-content"></div>
@@ -294,12 +291,6 @@
     function toggleMenu() {
       const m = document.getElementById("menu");
       m.style.display = m.style.display === "block" ? "none" : "block";
-    }
-
-    function showSection(id) {
-      document.querySelectorAll('.month-group').forEach(g => g.style.display = "none");
-      document.getElementById(id).style.display = "block";
-      document.getElementById("menu").style.display = "none";
     }
 
     /* IMAGE LIGHTBOX */
